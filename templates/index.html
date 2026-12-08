@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>AI Resume Evaluator</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <main class="page-container">
+      <section class="hero-section">
+        <p class="eyebrow">Internship Project</p>
+
+        <h1>AI Resume Evaluator</h1>
+
+        <p class="hero-description">
+          Upload your resume and receive AI-powered feedback on your skills,
+          structure, strengths, and improvement areas.
+        </p>
+      </section>
+
+      <section class="upload-card">
+        <h2>Upload your resume</h2>
+
+        <p class="muted-text">
+          Supported file types: PDF and DOCX
+        </p>
+
+        <form
+          action="/"
+          method="POST"
+          enctype="multipart/form-data"
+        >
+          <label for="resume" class="file-label">
+            Select a resume
+          </label>
+
+          <input
+            id="resume"
+            name="resume"
+            type="file"
+            accept=".pdf,.docx"
+            required
+          />
+
+          <button type="submit">
+            Analyze Resume
+          </button>
+        </form>
+
+        {% if filename %}
+          <p class="success-message">
+            Uploaded file: {{ filename }}
+          </p>
+        {% endif %}
+
+        {% if error %}
+          <div class="error-message">
+            {{ error }}
+          </div>
+        {% endif %}
+      </section>
+
+      {% if feedback %}
+        <section class="feedback-card">
+          <div class="feedback-header">
+            <p class="eyebrow">AI Analysis</p>
+            <h2>Resume Feedback</h2>
+          </div>
+
+          <div class="feedback-content">
+            {{ feedback }}
+          </div>
+        </section>
+      {% endif %}
+    </main>
+  </body>
+</html>
